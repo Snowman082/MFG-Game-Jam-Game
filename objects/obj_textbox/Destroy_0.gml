@@ -1,0 +1,1 @@
+obj_game.change_pause(false);

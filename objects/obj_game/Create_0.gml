@@ -1,0 +1,19 @@
+global.pause = false;
+global.kills = 0;
+
+global.fonts = {
+    main_font : font_add_sprite(spr_main_font, 32, true, 2)
+}
+
+function change_pause(_value, _override = false){
+    if (_override){
+        global.pause = _value;
+        return;
+    }
+    
+    if (_value == false && !instance_exists(obj_textbox)){
+        global.pause = _value
+    }
+    
+    global.pause = _value
+}

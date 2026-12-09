@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_textbox_functions",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_textbox_functions",
+  "parent":{
+    "name":"Textbox",
+    "path":"folders/Scripts/Menu/Textbox.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

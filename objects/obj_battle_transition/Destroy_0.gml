@@ -1,0 +1,1 @@
+obj_battle.current_state = BattleState.Menu;
