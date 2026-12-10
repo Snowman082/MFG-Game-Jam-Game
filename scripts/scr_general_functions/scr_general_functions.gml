@@ -6,3 +6,11 @@ function draw_application_surface(){
         _application_position[2] - _application_position[0],
         _application_position[3] - _application_position[1]);
 }
+
+function approach(_current, _target, _amount){
+    if (_current < _target){
+        return min(_current + _amount, _target);
+    } else {
+        return max(_current - _amount, _target);
+    }
+}

@@ -15,6 +15,12 @@ switch (current_state) {
         get_movement_direction();
         if (xspd != 0 || yspd != 0){
             current_state = PlayerState.Moving;
+            break;
+        }
+        
+        if (confirm_press){
+            current_state = PlayerState.Attack;
+            break;
         }
         break;
     case PlayerState.Moving:
@@ -32,7 +38,9 @@ switch (current_state) {
         // Checking if not moving
         if (xspd == 0 && yspd == 0) {
             current_state = PlayerState.Idle;
+            break;
         }
+        facing = point_direction(0, 0, xspd, yspd);
         
         // Get the direction the player is facing
         face = (xspd > 0) ? RIGHT : (
@@ -45,39 +53,31 @@ switch (current_state) {
         
         // Collision // 
         
-        // X Collision
-        var _subpixel = 0.5;
-        if (place_meeting(x + xspd, y, global.collision)){
-            var _pixel_check = _subpixel * sign(xspd);
-            
-            // Move closer to wall until collision
-            while (!place_meeting(x + _pixel_check, y, global.collision)){
-                x += _pixel_check;
-            }
-            
-            // Stop movement
-            xspd = 0;
-            
-        }
-        
-        // Y collision
-        if (place_meeting(x, y + yspd, global.collision)){
-            var _pixel_check = _subpixel * sign(yspd);
-            
-            // Move closer to wall until collision
-            while (!place_meeting(x, y + _pixel_check, global.collision)){
-                y += _pixel_check;
-            }
-            
-            // Stop movement
-            yspd = 0;
-            
-        }
+        collide();
         
         // Actual Movement //
         
         x += xspd;
         y += yspd;
+        
+        if (confirm_press){
+            current_state = PlayerState.Attack;
+            break;
+        }
+        break;
+    case PlayerState.Attack:
+        attack_timer--;
+        if (attack_timer <= 0){
+            current_state = PlayerState.Idle;
+            attack_timer = attack_time;
+            break;
+        }
+        
+        xspd = approach(xspd, 0.0, acceleration);
+        yspd = approach(yspd, 0.0, acceleration);
+        
+        spawn_hitbox();
+        break;
 }
 
 /*if (global.pause){

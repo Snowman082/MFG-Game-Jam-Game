@@ -1,8 +1,12 @@
 walk_spd = 1.5;
 run_spd = 2.5;
 move_spd = walk_spd;
+acceleration = 0.35;
 xspd = 0;
 yspd = 0;
+
+attack_time = 7;
+attack_timer = attack_time;
 
 function get_keybinds(){
     left_key = global.keybinds.left_key;
@@ -20,8 +24,39 @@ function get_keybinds(){
 }
 
 function get_movement_direction(){
-    xspd = (right_key - left_key) * move_spd;
-    yspd = (down_key - up_key) * move_spd;
+    xspd = approach(xspd, (right_key - left_key) * move_spd, acceleration);
+    yspd = approach(yspd, (down_key - up_key) * move_spd, acceleration);
+}
+
+function collide() {
+    // X Collision
+        var _subpixel = 0.5;
+        if (place_meeting(x + xspd, y, global.collision)){
+            var _pixel_check = _subpixel * sign(xspd);
+            
+            // Move closer to wall until collision
+            while (!place_meeting(x + _pixel_check, y, global.collision)){
+                x += _pixel_check;
+            }
+            
+            // Stop movement
+            xspd = 0;
+            
+        }
+        
+        // Y collision
+        if (place_meeting(x, y + yspd, global.collision)){
+            var _pixel_check = _subpixel * sign(yspd);
+            
+            // Move closer to wall until collision
+            while (!place_meeting(x, y + _pixel_check, global.collision)){
+                y += _pixel_check;
+            }
+            
+            // Stop movement
+            yspd = 0;
+            
+        }
 }
 
 function spawn_hitbox(){
@@ -37,7 +72,7 @@ function spawn_hitbox(){
     var _hitbox_x = x + lengthdir_x(_offset, _direction);
     var _hitbox_y = (y - sprite_height / 2) + lengthdir_y(_offset, _direction);
     
-    var _inst = instance_create_layer(_hitbox_x, _hitbox_y, layer, obj_player_attack);
+    var _inst = instance_create_depth(_hitbox_x, _hitbox_y, -999, obj_player_attack);
     _inst.image_angle = _direction;
 }
 
@@ -53,7 +88,7 @@ sprite[1, DOWN] =   spr_player_walk_front;
 
 
 face = DOWN;
-facing = 0;
+facing = 270;
 moving = false;
 running = false;
 
