@@ -1,3 +1,5 @@
+depth = -bbox_bottom;
+
 xspd = 0;
 yspd = 0;
 

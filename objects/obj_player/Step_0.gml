@@ -1,4 +1,86 @@
+depth = -bbox_bottom;
 if (global.pause){
+    moving = false;
+    sprite_index = sprite[moving, face];
+    exit;
+}
+
+get_keybinds();
+
+switch (current_state) {
+	case PlayerState.Idle:
+        moving = false;
+        sprite_index = sprite[moving, face];
+        
+        get_movement_direction();
+        if (xspd != 0 || yspd != 0){
+            current_state = PlayerState.Moving;
+        }
+        break;
+    case PlayerState.Moving:
+        
+        // Movement //
+        
+        // Check if running
+        running = cancel ? true : false;
+        
+        // Setting move_spd
+        move_spd = running ? run_spd : walk_spd;
+        image_speed = running ? 1.4 : 1;
+        get_movement_direction();
+        
+        // Checking if not moving
+        if (xspd == 0 && yspd == 0) {
+            current_state = PlayerState.Idle;
+        }
+        
+        // Get the direction the player is facing
+        face = (xspd > 0) ? RIGHT : (
+       (xspd < 0) ? LEFT : (
+       (yspd > 0) ? DOWN : (
+       (yspd < 0) ? UP : face)));
+        
+        moving = true;
+        sprite_index = sprite[moving, face];
+        
+        // Collision // 
+        
+        // X Collision
+        var _subpixel = 0.5;
+        if (place_meeting(x + xspd, y, global.collision)){
+            var _pixel_check = _subpixel * sign(xspd);
+            
+            // Move closer to wall until collision
+            while (!place_meeting(x + _pixel_check, y, global.collision)){
+                x += _pixel_check;
+            }
+            
+            // Stop movement
+            xspd = 0;
+            
+        }
+        
+        // Y collision
+        if (place_meeting(x, y + yspd, global.collision)){
+            var _pixel_check = _subpixel * sign(yspd);
+            
+            // Move closer to wall until collision
+            while (!place_meeting(x, y + _pixel_check, global.collision)){
+                y += _pixel_check;
+            }
+            
+            // Stop movement
+            yspd = 0;
+            
+        }
+        
+        // Actual Movement //
+        
+        x += xspd;
+        y += yspd;
+}
+
+/*if (global.pause){
     moving = false;
     sprite_index = sprite[moving, face];
     exit;

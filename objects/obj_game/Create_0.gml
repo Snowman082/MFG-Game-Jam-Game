@@ -1,5 +1,6 @@
 global.pause = false;
-global.kills = 0;
+
+global.collision = [obj_wall, obj_enemy];
 
 global.fonts = {
     main_font : font_add_sprite(spr_main_font, 32, true, 2)

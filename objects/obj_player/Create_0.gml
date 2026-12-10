@@ -1,7 +1,8 @@
-walk_spd = 2;
-run_spd = 3;
+walk_spd = 1.5;
+run_spd = 2.5;
 move_spd = walk_spd;
-window_set_size(960, 720)
+xspd = 0;
+yspd = 0;
 
 function get_keybinds(){
     left_key = global.keybinds.left_key;
@@ -16,6 +17,11 @@ function get_keybinds(){
     confirm_press = global.keybinds.confirm_press;
     cancel_press = global.keybinds.cancel_press;
     menu_press = global.keybinds.menu_press;
+}
+
+function get_movement_direction(){
+    xspd = (right_key - left_key) * move_spd;
+    yspd = (down_key - up_key) * move_spd;
 }
 
 function spawn_hitbox(){
@@ -50,3 +56,11 @@ face = DOWN;
 facing = 0;
 moving = false;
 running = false;
+
+enum PlayerState{
+    Idle,
+    Moving,
+    Attack,
+    DashAttack,
+}
+current_state = PlayerState.Idle;
