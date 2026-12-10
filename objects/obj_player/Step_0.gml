@@ -16,8 +16,8 @@ running = global.keybinds.cancel ? true : false;
 move_spd = running ? run_spd : walk_spd;
 
 // Get movement direction
-xspd = (right_key - left_key) * move_spd;
-yspd = (down_key - up_key) * move_spd;
+xspd = ((right_key - left_key)* 1 / sqrt(2)) * move_spd;
+yspd = ((down_key - up_key)* 1 / sqrt(2)) * move_spd;
 
 // Animation
 moving = (xspd != 0 || yspd != 0) ? true : false;
@@ -26,6 +26,11 @@ face = (xspd > 0) ? RIGHT : (
        (xspd < 0) ? LEFT : (
        (yspd > 0) ? DOWN : (
        (yspd < 0) ? UP : face)));
+
+if (xspd != 0 || yspd != 0){
+    facing = point_direction(0, 0, xspd, yspd);
+}
+
 
 sprite_index = sprite[moving, face];
 image_speed = running ? 1.4 : 1;
@@ -64,8 +69,13 @@ if (place_meeting(x, y + yspd, obj_wall)){
 
 x += xspd;
 y += yspd;
+
+if (instance_exists(obj_player_attack)){
+    obj_player_attack.x = x + lengthdir_x(_offset, _direction);
+    obj_player_attack.y = (y - sprite_height / 2) + lengthdir_y(_offset, _direction);
+}
 #endregion
 
 if (confirm_press){
-    create_textbox(UP, global.dialogue.debug.test1);
+    spawn_hitbox();
 }

@@ -14,7 +14,7 @@
     {"name":"inst_518D675","path":"rooms/rm_grass_1/rm_grass_1.yy",},
     {"name":"inst_2A64A40C","path":"rooms/rm_grass_1/rm_grass_1.yy",},
     {"name":"inst_34033E05","path":"rooms/rm_grass_1/rm_grass_1.yy",},
-    {"name":"inst_21FFA2E8","path":"rooms/rm_grass_1/rm_grass_1.yy",},
+    {"name":"inst_2C76EF58","path":"rooms/rm_grass_1/rm_grass_1.yy",},
   ],
   "isDnd":false,
   "layers":[
@@ -34,7 +34,7 @@
             {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"obj_warp_trigger","path":"objects/obj_warp_trigger/obj_warp_trigger.yy",},"propertyId":{"name":"target_y","path":"objects/obj_warp_trigger/obj_warp_trigger.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"128",},
             {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"obj_warp_trigger","path":"objects/obj_warp_trigger/obj_warp_trigger.yy",},"propertyId":{"name":"target_face","path":"objects/obj_warp_trigger/obj_warp_trigger.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"RIGHT",},
           ],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":2.0,"x":311.0,"y":96.0,},
-        {"$GMRInstance":"v4","%Name":"inst_21FFA2E8","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_21FFA2E8","objectId":{"name":"obj_encounter","path":"objects/obj_encounter/obj_encounter.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":0.0,"y":16.0,},
+        {"$GMRInstance":"v4","%Name":"inst_2C76EF58","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_2C76EF58","objectId":{"name":"obj_enemy","path":"objects/obj_enemy/obj_enemy.yy",},"previewSprite":{"name":"spr_snowman","path":"sprites/spr_snowman/spr_snowman.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":240.0,"y":112.0,},
       ],"layers":[],"name":"Instances","properties":[],"resourceType":"GMRInstanceLayer","resourceVersion":"2.0","userdefinedDepth":false,"visible":true,},
     {"$GMRTileLayer":"","%Name":"Tiles_1","depth":200,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"Tiles_1","properties":[],"resourceType":"GMRTileLayer","resourceVersion":"2.0","tiles":{"SerialiseHeight":15,"SerialiseWidth":20,"TileCompressedData":[
           -21,1,1,2,-16,3,4,13,1,1,9,-16,10,4,11,1,1,9,-16,10,4,11,1,1,9,-16,10,4,11,1,1,9,-16,10,4,14,3,1,9,-18,
