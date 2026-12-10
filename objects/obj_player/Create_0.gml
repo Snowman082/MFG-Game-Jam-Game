@@ -5,6 +5,11 @@ acceleration = 0.35;
 xspd = 0;
 yspd = 0;
 
+invincible = false;
+flash_frames = 5;
+flash_Counter = 0;
+flash_duration = 5;
+
 attack_time = 7;
 attack_timer = attack_time;
 
@@ -74,6 +79,12 @@ function spawn_hitbox(){
     
     var _inst = instance_create_depth(_hitbox_x, _hitbox_y, -999, obj_player_attack);
     _inst.image_angle = _direction;
+}
+
+function take_damage(_damage){
+    if (invincible > 0) return;
+    
+    
 }
 
 sprite[0, LEFT] =   spr_player_stand_left;

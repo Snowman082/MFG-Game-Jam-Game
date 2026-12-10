@@ -1,12 +1,53 @@
 depth = -bbox_bottom;
 
-xspd = 0;
-yspd = 0;
+player_direction = point_direction(x, y, obj_player.x, obj_player.y);
+player_distance = point_distance(x, y, obj_player.x, obj_player.y);
+
+show_debug_message($"distance: {player_distance} | direction: {player_direction}");
+
+switch (current_state) {
+	case EnemyState.Idle:
+        xspd = 0;
+        yspd = 0;
+        if (player_distance <= chase_distance){
+            current_state = EnemyState.Chase;
+            break;
+        }
+        break;
+    case EnemyState.Chase:
+        if (player_distance <= chase_distance){
+            if (player_distance > attack_distance){
+                chase_player();    
+            } else {
+                current_state = EnemyState.Attack;
+                break;
+            }
+        } else {
+            current_state = EnemyState.Idle;
+            break;
+        }
+        break;
+    case EnemyState.Attack:
+        xspd = 0;
+        yspd = 0;
+        if (player_distance > attack_exit_distance){
+            current_state = EnemyState.Chase;
+        }
+        if (bullet_delay_timer <= 0){
+            var _inst = instance_create_depth(x, y - sprite_height / 2, -999, obj_bullet);
+            _inst.move_direction = player_direction;
+            bullet_delay_timer = bullet_delay_time;
+        } else {
+            bullet_delay_timer--;
+        }
+        
+        break;
+}
 
 x_velocity = xspd + knockback_x;
 y_velocity = yspd + knockback_y;
 
-//collide();
+
 
 knockback_x = lerp(knockback_x, 0, 0.2);
 knockback_y = lerp(knockback_y, 0, 0.2);

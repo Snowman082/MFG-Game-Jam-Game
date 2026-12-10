@@ -47,6 +47,7 @@
   },
   "name":"aura monster",
   "resources":[
+    {"id":{"name":"obj_bullet","path":"objects/obj_bullet/obj_bullet.yy",},},
     {"id":{"name":"obj_camera","path":"objects/obj_camera/obj_camera.yy",},},
     {"id":{"name":"obj_dialogue_trigger","path":"objects/obj_dialogue_trigger/obj_dialogue_trigger.yy",},},
     {"id":{"name":"obj_enemy","path":"objects/obj_enemy/obj_enemy.yy",},},
@@ -67,7 +68,9 @@
     {"id":{"name":"scr_game_setup","path":"scripts/scr_game_setup/scr_game_setup.yy",},},
     {"id":{"name":"scr_general_functions","path":"scripts/scr_general_functions/scr_general_functions.yy",},},
     {"id":{"name":"scr_textbox_functions","path":"scripts/scr_textbox_functions/scr_textbox_functions.yy",},},
-    {"id":{"name":"shd_color","path":"shaders/shd_color/shd_color.yy",},},
+    {"id":{"name":"shd_color_post_process","path":"shaders/shd_color_post_process/shd_color_post_process.yy",},},
+    {"id":{"name":"shd_flash","path":"shaders/shd_flash/shd_flash.yy",},},
+    {"id":{"name":"spr_bullet","path":"sprites/spr_bullet/spr_bullet.yy",},},
     {"id":{"name":"spr_dialogue_trigger","path":"sprites/spr_dialogue_trigger/spr_dialogue_trigger.yy",},},
     {"id":{"name":"spr_grass_tileset","path":"sprites/spr_grass_tileset/spr_grass_tileset.yy",},},
     {"id":{"name":"spr_main_font","path":"sprites/spr_main_font/spr_main_font.yy",},},

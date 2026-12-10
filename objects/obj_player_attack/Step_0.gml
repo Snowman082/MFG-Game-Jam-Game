@@ -11,5 +11,5 @@ if (_hit != noone && _hit != owner){
         _hit.hp -= damage;
     }
     
-    _hit.take_damage(0.5);
+    _hit.take_damage(0.15, global.player_stats.weapon.damage);
 }
