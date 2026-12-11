@@ -1,8 +1,8 @@
-depth = -bbox_bottom;
-
 if (global.pause){
     exit;
 }
+
+depth = -bbox_bottom;
 
 player_direction = point_direction(x, y, obj_player.x, obj_player.y);
 player_distance = point_distance(x, y, obj_player.x, obj_player.y);

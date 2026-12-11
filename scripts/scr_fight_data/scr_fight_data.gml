@@ -24,5 +24,18 @@ global.bullet_patterns = {
             _inst.damage = bullet_damage;
             _inst.sprite_index = bullet_sprite;
         }
+    },
+    circle: function(_self){
+        with (_self){
+            for (var _i = 0; _i < 360; _i+= 30){
+                var _bullet_x = x + lengthdir_x(16, _i);
+                var _bullet_y = (y - sprite_height / 2) + lengthdir_y(16, _i);
+                var _inst = instance_create_depth(_bullet_x, _bullet_y, -999, obj_bullet)
+                _inst.move_direction = point_direction(x, y - sprite_height / 2, _bullet_x, _bullet_y);
+                _inst.move_spd = bullet_speed;
+                _inst.damage = bullet_damage;
+                _inst.sprite_index = bullet_sprite;
+            }
+        }
     }
 }

@@ -30,6 +30,7 @@ function take_damage(_knockback, _damage){
     
     hp -= _damage;
     pause = true;
+    global.hitstop = 6;
 }
 
 function chase_player(){
