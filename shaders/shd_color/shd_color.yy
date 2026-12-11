@@ -1,7 +1,7 @@
 {
   "$GMShader":"",
-  "%Name":"shd_color_post_process",
-  "name":"shd_color_post_process",
+  "%Name":"shd_color",
+  "name":"shd_color",
   "parent":{
     "name":"Shaders",
     "path":"folders/Shaders.yy",

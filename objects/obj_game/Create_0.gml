@@ -6,6 +6,8 @@ global.fonts = {
     main_font : font_add_sprite(spr_main_font, 32, true, 2)
 }
 
+global.hitstop = 0;
+
 function change_pause(_value, _override = false){
     if (_override){
         global.pause = _value;

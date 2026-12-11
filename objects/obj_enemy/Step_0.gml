@@ -1,5 +1,9 @@
 depth = -bbox_bottom;
 
+if (global.pause){
+    exit;
+}
+
 player_direction = point_direction(x, y, obj_player.x, obj_player.y);
 player_distance = point_distance(x, y, obj_player.x, obj_player.y);
 
@@ -18,6 +22,12 @@ if (pause) {
     if (!place_meeting(x + x_velocity, y, collision)) x += x_velocity;
     if (!place_meeting(x, y + y_velocity, collision)) y += y_velocity;
     exit;
+}
+
+if (obj_player.x > x){
+    image_xscale = -1
+} else if (obj_player.x < x){
+    image_xscale = 1;
 }
 
 switch (current_state) {
@@ -49,10 +59,7 @@ switch (current_state) {
             current_state = EnemyState.Chase;
         }
         if (bullet_delay_timer <= 0){
-            var _inst = instance_create_depth(x, y - sprite_height / 2, -999, obj_bullet);
-            _inst.move_direction = player_direction;
-            _inst.move_spd = bullet_speed;
-            _inst.damage = bullet_damage;
+            bullet_pattern(self);
             bullet_delay_timer = bullet_delay_time;
         } else {
             bullet_delay_timer--;

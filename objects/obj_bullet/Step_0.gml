@@ -10,6 +10,7 @@ yspd = lengthdir_y(move_spd, move_direction);
 
 x += xspd;
 y += yspd;
+depth = -bbox_bottom;
 
 if (place_meeting(x, y, obj_player)){
     if (obj_player.invincible > 0){

@@ -20,3 +20,10 @@ global.keybinds = {
     esc :               keyboard_check(vk_escape),
     alt :               keyboard_check(vk_alt)
 }
+
+if (global.hitstop > 0){
+    global.pause = true;
+    if (alarm[0] = -1){
+        alarm[0] = global.hitstop;
+    }
+}
