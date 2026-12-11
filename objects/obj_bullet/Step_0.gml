@@ -1,4 +1,4 @@
-if (global.hitstop > 0){
+if (global.hitstop > 0 || global.player_freeze){
     exit;
 }
 

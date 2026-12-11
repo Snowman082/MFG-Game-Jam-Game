@@ -12,12 +12,17 @@ flash_counter = 0;
 flash_duration = 5;
 
 distance_moved = 0;
+frozen_face = 0;
+face_index = 0;
 
 combo = 0;
 combo_time = 60;
 
 attack_cooldown_time = 30;
 attack_on_cooldown = false;
+
+freeze_start_x = 0;
+freeze_start_y = 0;
 
 function get_keybinds(){
     left_key = global.keybinds.left_key;
@@ -32,6 +37,8 @@ function get_keybinds(){
     confirm_press = global.keybinds.confirm_press;
     cancel_press = global.keybinds.cancel_press;
     menu_press = global.keybinds.menu_press;
+    
+    space = global.keybinds.space;
 }
 
 function get_movement_direction(){
@@ -100,6 +107,16 @@ function take_damage(_damage){
     global.player_stats.hp -= _damage;
     global.player_stats.hp = clamp(global.player_stats.hp, 0, global.player_stats.max_hp);
     show_debug_message($"HP Left: {global.player_stats.hp} | Damage Taken: {_damage}");
+}
+
+function freeze(){
+    frozen_face = sprite_index;
+    face_index = image_index;
+    
+    freeze_start_x = x;
+    freeze_start_y = y;
+    
+    current_state = PlayerState.Freeze;
 }
 
 sprite[0, LEFT] =   spr_player_stand_left;

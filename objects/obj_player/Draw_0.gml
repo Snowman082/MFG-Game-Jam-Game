@@ -1,3 +1,9 @@
+if (global.player_freeze){
+    shader_reset();
+    draw_self();
+    exit;
+}
+
 if (flash){
     shader_set(shd_flash);
     shd_flash_alpha(1.0);

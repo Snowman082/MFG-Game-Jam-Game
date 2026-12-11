@@ -18,7 +18,9 @@ global.keybinds = {
     menu_press :        keyboard_check_pressed(ord("C")),
     
     esc :               keyboard_check(vk_escape),
-    alt :               keyboard_check(vk_alt)
+    alt :               keyboard_check(vk_alt),
+    
+    shift:              keyboard_check(vk_shift),
 }
 
 if (global.hitstop > 0){

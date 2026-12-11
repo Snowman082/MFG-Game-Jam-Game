@@ -1,11 +1,7 @@
-/*if (place_meeting(x, y, obj_player)) {
-    xspd = lengthdir_x(2, -player_direction);
-    yspd = lengthdir_y(2, -player_direction);
-}
-x += xspd;
-y += yspd;*/
-
-if (global.hitstop > 0){
+if (global.hitstop > 0 || global.player_freeze){
+    if (alarm[0] > 0) alarm[0]++;
+    if (alarm[1] > 0) alarm[1]++;
+    image_speed = 0; 
     exit;
 }
 
@@ -30,6 +26,8 @@ if (pause) {
     if (!place_meeting(x, y + y_velocity, collision)) y += y_velocity;
     exit;
 }
+
+if (dying) exit;
 
 if (obj_player.x > x){
     image_xscale = -1

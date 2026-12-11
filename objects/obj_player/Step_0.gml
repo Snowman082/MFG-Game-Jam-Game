@@ -37,6 +37,11 @@ switch (current_state) {
             current_state = PlayerState.Attack;
             break;
         }
+        
+        if (space){
+            freeze();
+            break;
+        }
         break;
     case PlayerState.Moving:
         
@@ -79,6 +84,11 @@ switch (current_state) {
             current_state = PlayerState.Attack;
             break;
         }
+        
+        if (space){
+            freeze();
+            exit;
+        }
         break;
     case PlayerState.Attack:
         
@@ -118,17 +128,22 @@ switch (current_state) {
         // Check if running
         running = cancel ? true : false;
         
+        if (!space){
+            global.player_freeze = false;
+            current_state = PlayerState.Idle;
+            xspd = 0;
+            yspd = 0;
+            move_spd = walk_spd;
+            exit;
+        }
+        
         // Setting move_spd
-        move_spd = running ? run_spd : walk_spd;
+        move_spd = running ? run_spd * 2 : walk_spd * 2;
         image_speed = running ? 1.4 : 1;
         get_movement_direction();
         
-        // Checking if not moving
-        if (xspd == 0 && yspd == 0) {
-            current_state = PlayerState.Idle;
-            break;
-        }
-        facing = point_direction(0, 0, xspd, yspd);
+        moving = (xspd != 0 || yspd != 0);
+        if (moving) facing = point_direction(0, 0, xspd, yspd);
         
         // Get the direction the player is facing
         face = (xspd > 0) ? RIGHT : (
@@ -136,10 +151,17 @@ switch (current_state) {
        (yspd > 0) ? DOWN : (
        (yspd < 0) ? UP : face)));
         
-        moving = true;
         sprite_index = sprite[moving, face];
         
+        var _max = global.player_stats.freeze_distance;
+        var _new_x = x + xspd;
+        var _new_y = y + yspd;
         
+        if (point_distance(freeze_start_x, freeze_start_y, _new_x, _new_y) > _max){
+            var _direction = point_direction(freeze_start_x, freeze_start_y, _new_x, _new_y);
+            xspd = freeze_start_x + lengthdir_x(_max, _direction) - x;
+            yspd = freeze_start_y + lengthdir_y(_max, _direction) - y;
+        }
         
         // Collision // 
         

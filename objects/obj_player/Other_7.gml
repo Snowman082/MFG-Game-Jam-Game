@@ -1,4 +1,4 @@
-if (sprite_index == spr_back_diag_slash || sprite_index == spr_left_diag_slash || spr_front_diag_slash){
+if (sprite_index == spr_back_diag_slash || sprite_index == spr_left_diag_slash || sprite_index == spr_front_diag_slash){
     current_state = PlayerState.Idle;
     image_xscale = 1;
 }
