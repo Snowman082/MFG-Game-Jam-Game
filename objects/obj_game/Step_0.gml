@@ -28,3 +28,7 @@ if (global.hitstop > 0){
         alarm[0] = global.hitstop;
     }
 }
+
+if (instance_exists(obj_enemy)){
+    global.in_combat = true;
+}

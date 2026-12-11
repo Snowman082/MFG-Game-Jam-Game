@@ -38,7 +38,7 @@ function get_keybinds(){
     cancel_press = global.keybinds.cancel_press;
     menu_press = global.keybinds.menu_press;
     
-    space = global.keybinds.space;
+    shift = global.keybinds.shift;
 }
 
 function get_movement_direction(){

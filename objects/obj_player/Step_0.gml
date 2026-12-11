@@ -33,12 +33,12 @@ switch (current_state) {
             break;
         }
         
-        if (confirm_press && !attack_on_cooldown){
+        if (confirm_press && !attack_on_cooldown && global.in_combat){
             current_state = PlayerState.Attack;
             break;
         }
         
-        if (space){
+        if (shift && global.in_combat){
             freeze();
             break;
         }
@@ -80,12 +80,12 @@ switch (current_state) {
         x += xspd;
         y += yspd;
         
-        if (confirm_press && !attack_on_cooldown){
+        if (confirm_press && !attack_on_cooldown && global.in_combat){
             current_state = PlayerState.Attack;
             break;
         }
         
-        if (space){
+        if (shift && global.in_combat){
             freeze();
             exit;
         }
@@ -128,7 +128,7 @@ switch (current_state) {
         // Check if running
         running = cancel ? true : false;
         
-        if (!space){
+        if (!shift){
             global.player_freeze = false;
             current_state = PlayerState.Idle;
             xspd = 0;

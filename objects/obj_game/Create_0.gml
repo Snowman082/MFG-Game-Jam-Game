@@ -8,6 +8,7 @@ global.fonts = {
 
 global.hitstop = 0;
 global.player_freeze = false;
+global.in_combat = false;
 
 function change_pause(_value, _override = false){
     if (_override){
