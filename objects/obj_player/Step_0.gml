@@ -7,10 +7,6 @@ if (global.pause){
 
 get_keybinds();
 
-if (invincible % 4 == 0){
-    u_color[3] = 0.0;
-}
-
 switch (current_state) {
 	case PlayerState.Idle:
         moving = false;

@@ -6,8 +6,9 @@ xspd = 0;
 yspd = 0;
 
 invincible = false;
+flash = false;
 flash_frames = 5;
-flash_Counter = 0;
+flash_counter = 0;
 flash_duration = 5;
 
 attack_time = 7;
@@ -82,7 +83,10 @@ function spawn_hitbox(){
 }
 
 function take_damage(_damage){
-    if (invincible > 0) return;
+    if (invincible) return;
+    
+    invincible = true;
+    flash = true;
     
     
 }

@@ -1,8 +1,7 @@
 knockback_x = 0;
 knockback_y = 0;
 
-bullet_delay_time = 30;
-bullet_delay_timer = 30;
+bullet_delay_timer = bullet_delay_time;
 
 move_spd = 2;
 
@@ -12,9 +11,8 @@ collision = [obj_player, obj_wall];
 
 player_direction = -1;
 player_distance = -1;
-chase_distance = 225;
-attack_distance = 75;
-attack_exit_distance = attack_distance + 25;
+
+pause = false;
 
 hp = 5;
 
@@ -31,6 +29,7 @@ function take_damage(_knockback, _damage){
     knockback_y += sign(lengthdir_y(_knockback, _direction)) * _knockback;
     
     hp -= _damage;
+    pause = true;
 }
 
 function chase_player(){
