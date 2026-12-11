@@ -78,7 +78,7 @@ function collide() {
 }
 
 function spawn_hitbox(_knockback, _damage, _life, _hitstop){
-    _direction = (round(facing / 45) * 45) % 360;
+    _direction = facing //(round(facing / 45) * 45) % 360;
     
     _offset = 15;
     _voffset = 20;

@@ -44,3 +44,5 @@ function chase_player(){
     xspd = lengthdir_x(move_spd, player_direction);
     yspd = lengthdir_y(move_spd, player_direction);
 }
+
+global.in_combat = true;

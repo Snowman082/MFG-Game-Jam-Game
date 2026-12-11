@@ -1,3 +1,5 @@
+display_set_gui_size(640, 480);
+
 global.keybinds = {
     right_key :         keyboard_check(vk_right),
     left_key :          keyboard_check(vk_left),
@@ -29,6 +31,6 @@ if (global.hitstop > 0){
     }
 }
 
-if (instance_exists(obj_enemy)){
-    global.in_combat = true;
+if (!instance_exists(obj_enemy)){
+    global.in_combat = false;
 }

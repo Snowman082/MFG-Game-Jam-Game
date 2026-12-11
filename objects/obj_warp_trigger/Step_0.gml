@@ -1,4 +1,4 @@
-if (global.pause) exit;
+if (global.pause || global.hitstop > 0 || global.player_freeze) exit;
     
 if (place_meeting(x, y, obj_player)) {
     var _inst = instance_create_depth(0, 0, -999, obj_warp);
