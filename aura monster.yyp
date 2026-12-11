@@ -44,7 +44,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2026.1.1.34",
+    "IDEVersion":"2024.14.4.222",
   },
   "name":"aura monster",
   "resources":[
@@ -85,7 +85,7 @@
     {"id":{"name":"spr_player_walk_left","path":"sprites/spr_player_walk_left/spr_player_walk_left.yy",},},
     {"id":{"name":"spr_player_walk_right","path":"sprites/spr_player_walk_right/spr_player_walk_right.yy",},},
     {"id":{"name":"spr_snowball","path":"sprites/spr_snowball/spr_snowball.yy",},},
-    {"id":{"name":"spr_snowman","path":"sprites/spr_snowman/spr_snowman.yy",},},
+    {"id":{"name":"spr_snowman_front","path":"sprites/spr_snowman_front/spr_snowman_front.yy",},},
     {"id":{"name":"spr_textbox","path":"sprites/spr_textbox/spr_textbox.yy",},},
     {"id":{"name":"spr_wall","path":"sprites/spr_wall/spr_wall.yy",},},
     {"id":{"name":"spr_warp","path":"sprites/spr_warp/spr_warp.yy",},},
