@@ -8,10 +8,12 @@ if (life <= 0){
 var _hit = instance_place(x,  y, obj_enemy);
 if (_hit != noone && _hit != owner){
     if (!array_contains(already_hit, _hit)){
+        array_push(already_hit, _hit);
         _hit.hp -= damage;
         global.player_stats.hp += damage * 0.5;
         global.player_stats.hp = clamp(global.player_stats.hp, 0, global.player_stats.max_hp);
+        _hit.take_damage(knockback, damage, hitstop);
     }
     
-    _hit.take_damage(knockback, global.player_stats.weapon.damage, hitstop);
+    
 }

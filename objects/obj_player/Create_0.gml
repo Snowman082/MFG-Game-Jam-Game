@@ -11,6 +11,8 @@ flash_frames = 5;
 flash_counter = 0;
 flash_duration = 5;
 
+distance_moved = 0;
+
 combo = 0;
 combo_time = 60;
 
@@ -121,5 +123,6 @@ enum PlayerState{
     Moving,
     Attack,
     DashAttack,
+    Freeze,
 }
 current_state = PlayerState.Idle;

@@ -14,3 +14,8 @@ function approach(_current, _target, _amount){
         return max(_current - _amount, _target);
     }
 }
+
+function shd_flash_alpha(_alpha){
+    var _handle = shader_get_uniform(shd_flash, "alpha");
+    shader_set_uniform_f(_handle, _alpha);
+}

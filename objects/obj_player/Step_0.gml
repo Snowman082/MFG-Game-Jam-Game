@@ -111,4 +111,42 @@ switch (current_state) {
         
         
         break;
+    case PlayerState.Freeze:
+        global.player_freeze = true;
+        // Movement //
+        
+        // Check if running
+        running = cancel ? true : false;
+        
+        // Setting move_spd
+        move_spd = running ? run_spd : walk_spd;
+        image_speed = running ? 1.4 : 1;
+        get_movement_direction();
+        
+        // Checking if not moving
+        if (xspd == 0 && yspd == 0) {
+            current_state = PlayerState.Idle;
+            break;
+        }
+        facing = point_direction(0, 0, xspd, yspd);
+        
+        // Get the direction the player is facing
+        face = (xspd > 0) ? RIGHT : (
+       (xspd < 0) ? LEFT : (
+       (yspd > 0) ? DOWN : (
+       (yspd < 0) ? UP : face)));
+        
+        moving = true;
+        sprite_index = sprite[moving, face];
+        
+        
+        
+        // Collision // 
+        
+        collide();
+        
+        // Actual Movement //
+        
+        x += xspd;
+        y += yspd;
 }

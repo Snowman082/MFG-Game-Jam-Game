@@ -12,6 +12,7 @@ global.player_stats = {
     armor : global.armors.literally_your_clothes,
     max_hp : 20,
     hp : 20,
+    freeze_distance : 180,
     level: 1
 }
 

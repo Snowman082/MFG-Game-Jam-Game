@@ -1,5 +1,6 @@
 if (flash){
     shader_set(shd_flash);
+    shd_flash_alpha(1.0);
     draw_self();
     shader_reset();
     
