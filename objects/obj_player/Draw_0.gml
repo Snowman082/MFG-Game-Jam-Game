@@ -1,6 +1,8 @@
 if (global.player_freeze){
-    shader_reset();
+    shader_set(shd_outline);
+    shader_outline(texture_get_texel_width(sprite_get_texture(sprite_index, image_index)), [1.0, 0.0, 1.0, 1.0]);
     draw_self();
+    shader_reset();
     exit;
 }
 

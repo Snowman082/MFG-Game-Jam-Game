@@ -1,3 +1,5 @@
+
+
 if (global.player_freeze) {
     draw_sprite(obj_player.frozen_face, obj_player.face_index, obj_player.freeze_start_x, obj_player.freeze_start_y);
     var _layers = layer_get_all();

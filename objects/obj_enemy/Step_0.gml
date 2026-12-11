@@ -1,4 +1,4 @@
-if (global.hitstop > 0 || global.player_freeze){
+if (global.hitstop > 0 || global.player_freeze || global.game_over){
     if (alarm[0] > 0) alarm[0]++;
     if (alarm[1] > 0) alarm[1]++;
     image_speed = 0; 

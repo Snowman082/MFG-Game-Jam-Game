@@ -34,3 +34,9 @@ if (global.hitstop > 0){
 if (!instance_exists(obj_enemy)){
     global.in_combat = false;
 }
+
+
+if (global.player_stats.hp <= 0) {
+    global.game_over = true;
+    if (alarm[1] == -1)alarm[1] = 60;
+}

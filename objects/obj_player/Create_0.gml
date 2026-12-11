@@ -1,15 +1,15 @@
-walk_spd = 1.5;
-run_spd = 2.5;
+walk_spd = 2.5;
+run_spd = 3.5;
 move_spd = walk_spd;
-acceleration = 0.35;
+acceleration = 0.5;
 xspd = 0;
 yspd = 0;
 
 invincible = false;
 flash = false;
-flash_frames = 5;
+flash_frames = 2;
 flash_counter = 0;
-flash_duration = 5;
+flash_duration = 2;
 
 distance_moved = 0;
 frozen_face = 0;
@@ -23,6 +23,9 @@ attack_on_cooldown = false;
 
 freeze_start_x = 0;
 freeze_start_y = 0;
+
+freeze_cooldown = 3600;
+can_freeze = true;
 
 function get_keybinds(){
     left_key = global.keybinds.left_key;
@@ -83,7 +86,7 @@ function spawn_hitbox(_knockback, _damage, _life, _hitstop){
     _offset = 15;
     _voffset = 20;
     
-    if (_direction == 90 || _direction == 270){
+    if (_direction >= 45 && _direction <= 135 || _direction >= 225 && _direction < 315){
         _offset = _voffset;
     }
     
@@ -104,9 +107,8 @@ function take_damage(_damage){
     invincible = true;
     flash = true;
     
-    global.player_stats.hp -= _damage;
+    global.player_stats.hp -= (_damage - (global.player_stats.armor.defense * random(1.2)));
     global.player_stats.hp = clamp(global.player_stats.hp, 0, global.player_stats.max_hp);
-    show_debug_message($"HP Left: {global.player_stats.hp} | Damage Taken: {_damage}");
 }
 
 function freeze(){
@@ -117,6 +119,12 @@ function freeze(){
     freeze_start_y = y;
     
     current_state = PlayerState.Freeze;
+}
+
+function reduce_freeze_coldown(_amount) {
+    if (alarm[4] == -1) return;
+    if (alarm[4] - _amount <= 0) alarm[4] = 1;
+    else alarm[4] -= _amount;
 }
 
 sprite[0, LEFT] =   spr_player_stand_left;

@@ -1,6 +1,6 @@
 depth = -bbox_bottom;
 
-if (global.hitstop > 0){
+if (global.hitstop > 0 || global.game_over){
     
     if (alarm[2] > 0) alarm[2]++;
         if (alarm[3] > 0) alarm[3]++;
@@ -38,7 +38,7 @@ switch (current_state) {
             break;
         }
         
-        if (shift && global.in_combat){
+        if (shift && global.in_combat && can_freeze){
             freeze();
             break;
         }
@@ -85,7 +85,7 @@ switch (current_state) {
             break;
         }
         
-        if (shift && global.in_combat){
+        if (shift && global.in_combat && can_freeze){
             freeze();
             exit;
         }
@@ -128,8 +128,11 @@ switch (current_state) {
         // Check if running
         running = cancel ? true : false;
         
-        if (!shift){
+        if (!shift || global.player_freeze = false || !can_freeze){
+            can_freeze = false;
             global.player_freeze = false;
+            can_freeze = false;
+            alarm[4] = freeze_cooldown;
             current_state = PlayerState.Idle;
             xspd = 0;
             yspd = 0;

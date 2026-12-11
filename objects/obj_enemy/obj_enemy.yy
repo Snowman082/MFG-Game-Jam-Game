@@ -12,8 +12,8 @@
   "name":"obj_enemy",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objects",
-    "path":"folders/Objects.yy",
+    "name":"Fight",
+    "path":"folders/Objects/Fight.yy",
   },
   "parentObjectId":null,
   "persistent":false,
@@ -43,6 +43,7 @@
     {"$GMObjectProperty":"v2","%Name":"bullet_sprite","filters":[
         "GMSprite",
       ],"listItems":[],"multiselect":false,"name":"bullet_sprite","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resource":{"name":"spr_bullet","path":"sprites/spr_bullet/spr_bullet.yy",},"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"spr_bullet","varDescription":"the sprite the bullet will use when shot","varFriendlyName":"Bullet Sprite","varType":5,},
+    {"$GMObjectProperty":"v2","%Name":"preset","filters":[],"listItems":[],"multiselect":false,"name":"preset","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"-1","varType":4,},
   ],
   "resourceType":"GMObject",
   "resourceVersion":"2.0",

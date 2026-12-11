@@ -8,7 +8,23 @@ function scr_game_setup(){
     global.pause = false;
     
     global.game_width = 320;
-    global.game_height = 240
+    global.game_height = 240;
+    
+    global.pause = false;
+    
+    global.collision = [obj_wall, obj_enemy];
+    
+    global.fonts = {
+        main_font : font_add_sprite(spr_main_font, 32, true, 2)
+    }
+    
+    global.hitstop = 0;
+    global.game_over = false;
+    global.player_freeze = false;
+    global.in_combat = false;
+    
+    reset_stats();
+    
     
     window_set_size(640, 480);
     

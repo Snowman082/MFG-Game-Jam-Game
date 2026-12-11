@@ -6,15 +6,18 @@ global.armors = {
     literally_your_clothes : {defense : 1}
 }
 
-global.player_stats = {
+function reset_stats(){
+    global.player_stats = {
     name : "Prota",
     weapon : global.weapons.sword,
     armor : global.armors.literally_your_clothes,
     max_hp : 20,
     hp : 20,
-    freeze_distance : 60,
+    freeze_distance : 120,
     level: 1
+    }
 }
+
 
 global.bullet_patterns = {
     shoot_at_player: function(_self){
@@ -38,5 +41,21 @@ global.bullet_patterns = {
                 _inst.sprite_index = bullet_sprite;
             }
         }
+    }
+}
+
+global.enemy_presets = {
+    big_snowman : {
+        hp : 25,
+        bullet_delay_time : 48,
+        move_spd : 1,
+        chase_distance : 300,
+        attack_distance : 150,
+        attack_exit_distance : 200,
+        stun_time : 5,
+        bullet_speed : 1.5,
+        bullet_damage : 5,
+        bullet_pattern : global.bullet_patterns.circle,
+        bullet_sprite : spr_snowball,
     }
 }

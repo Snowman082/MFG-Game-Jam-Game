@@ -1,3 +1,16 @@
+if (preset != -1){
+    bullet_delay_time =     preset.bullet_delay_time;
+    move_spd =              preset.move_spd;
+    chase_distance =        preset.chase_distance;
+    attack_distance =       preset.attack_distance;
+    attack_exit_distance =  preset.attack_exit_distance;
+    stun_time =             preset.stun_time;
+    bullet_speed =          preset.bullet_speed;
+    bullet_damage =         preset.bullet_damage;
+    bullet_pattern =        preset.bullet_pattern;
+    bullet_sprite =         preset.bullet_sprite;
+}
+
 knockback_x = 0;
 knockback_y = 0;
 
@@ -30,10 +43,12 @@ function take_damage(_knockback, _damage, _hitstop){
     knockback_x = !dying? lengthdir_x(_knockback, _direction) * _knockback : lengthdir_x(_knockback * 5, _direction);
     knockback_y = !dying? lengthdir_y(_knockback, _direction) * _knockback : lengthdir_y(_knockback * 5, _direction);
     
+    obj_player.reduce_freeze_coldown(100);
     if (dying){
         x += knockback_x;
         y += knockback_y;
         alarm[1] = death_time;
+        obj_player.reduce_freeze_coldown(999);
     }
     
     pause = true;

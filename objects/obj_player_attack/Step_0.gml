@@ -1,3 +1,7 @@
+if (global.hitstop > 0) {
+    exit;
+}
+
 life--;
 
 if (life <= 0){

@@ -9,8 +9,8 @@
   "name":"obj_bullet",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objects",
-    "path":"folders/Objects.yy",
+    "name":"Fight",
+    "path":"folders/Objects/Fight.yy",
   },
   "parentObjectId":null,
   "persistent":false,
