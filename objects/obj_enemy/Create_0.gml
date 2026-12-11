@@ -23,14 +23,14 @@ enum EnemyState {
 }
 current_state = EnemyState.Idle;
 
-function take_damage(_knockback, _damage){
+function take_damage(_knockback, _damage, _hitstop){
     var _direction = point_direction(obj_player.x, obj_player.y, x, y);
     knockback_x += sign(lengthdir_x(_knockback, _direction)) * _knockback;
     knockback_y += sign(lengthdir_y(_knockback, _direction)) * _knockback;
     
     hp -= _damage;
     pause = true;
-    global.hitstop = 6;
+    global.hitstop = _hitstop;
 }
 
 function chase_player(){

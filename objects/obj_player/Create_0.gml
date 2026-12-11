@@ -11,8 +11,11 @@ flash_frames = 5;
 flash_counter = 0;
 flash_duration = 5;
 
-attack_time = 7;
-attack_timer = attack_time;
+combo = 0;
+combo_time = 60;
+
+attack_cooldown_time = 30;
+attack_on_cooldown = false;
 
 function get_keybinds(){
     left_key = global.keybinds.left_key;
@@ -65,7 +68,7 @@ function collide() {
         }
 }
 
-function spawn_hitbox(){
+function spawn_hitbox(_knockback, _damage, _life, _hitstop){
     _direction = (round(facing / 45) * 45) % 360;
     
     _offset = 15;
@@ -80,6 +83,10 @@ function spawn_hitbox(){
     
     var _inst = instance_create_depth(_hitbox_x, _hitbox_y, -999, obj_player_attack);
     _inst.image_angle = _direction;
+    _inst.knockback = _knockback;
+    _inst.damage = _damage;
+    _inst.life = _life;
+    _inst.hitstop = _hitstop;
 }
 
 function take_damage(_damage){
@@ -88,7 +95,9 @@ function take_damage(_damage){
     invincible = true;
     flash = true;
     
-    
+    global.player_stats.hp -= _damage;
+    global.player_stats.hp = clamp(global.player_stats.hp, 0, global.player_stats.max_hp);
+    show_debug_message($"HP Left: {global.player_stats.hp} | Damage Taken: {_damage}");
 }
 
 sprite[0, LEFT] =   spr_player_stand_left;

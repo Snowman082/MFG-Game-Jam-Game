@@ -1,4 +1,11 @@
-if (global.pause){
+/*if (place_meeting(x, y, obj_player)) {
+    xspd = lengthdir_x(2, -player_direction);
+    yspd = lengthdir_y(2, -player_direction);
+}
+x += xspd;
+y += yspd;*/
+
+if (global.hitstop > 0){
     exit;
 }
 

@@ -22,7 +22,6 @@ global.keybinds = {
 }
 
 if (global.hitstop > 0){
-    global.pause = true;
     if (alarm[0] = -1){
         alarm[0] = global.hitstop;
     }

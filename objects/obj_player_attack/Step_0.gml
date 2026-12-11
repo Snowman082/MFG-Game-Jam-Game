@@ -9,7 +9,9 @@ var _hit = instance_place(x,  y, obj_enemy);
 if (_hit != noone && _hit != owner){
     if (!array_contains(already_hit, _hit)){
         _hit.hp -= damage;
+        global.player_stats.hp += damage * 0.5;
+        global.player_stats.hp = clamp(global.player_stats.hp, 0, global.player_stats.max_hp);
     }
     
-    _hit.take_damage(0.15, global.player_stats.weapon.damage);
+    _hit.take_damage(knockback, global.player_stats.weapon.damage, hitstop);
 }

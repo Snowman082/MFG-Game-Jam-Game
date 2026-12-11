@@ -1,3 +1,7 @@
+if (global.hitstop > 0){
+    exit;
+}
+
 life_time--;
 
 if (life_time <= 0){

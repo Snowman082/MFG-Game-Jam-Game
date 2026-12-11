@@ -10,3 +10,8 @@ if (flash){
     draw_self();
 }
 
+if (global.hitstop > 0){
+    shader_set(shd_flash);
+    draw_self();
+    shader_reset();
+}
