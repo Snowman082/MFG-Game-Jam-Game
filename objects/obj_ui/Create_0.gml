@@ -7,6 +7,11 @@ bottom_bar  = {
     x : 0,
     y : display_get_gui_height(),
     
+    initial_position : {
+        x : 0,
+        y : display_get_gui_height(),
+    },
+    
     combat_position : {
         x : 0,
         y : display_get_gui_height() - 32,

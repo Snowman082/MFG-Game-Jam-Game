@@ -47,7 +47,7 @@ global.bullet_patterns = {
 global.enemy_presets = {
     big_snowman : {
         hp : 25,
-        bullet_delay_time : 48,
+        bullet_delay_time : 90,
         move_spd : 1,
         chase_distance : 300,
         attack_distance : 150,

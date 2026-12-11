@@ -43,12 +43,14 @@ function take_damage(_knockback, _damage, _hitstop){
     knockback_x = !dying? lengthdir_x(_knockback, _direction) * _knockback : lengthdir_x(_knockback * 5, _direction);
     knockback_y = !dying? lengthdir_y(_knockback, _direction) * _knockback : lengthdir_y(_knockback * 5, _direction);
     
-    obj_player.reduce_freeze_coldown(100);
+    obj_player.reduce_freeze_coldown(50);
+    obj_player.invincible = true;
+    obj_player.flash = true;
     if (dying){
         x += knockback_x;
         y += knockback_y;
         alarm[1] = death_time;
-        obj_player.reduce_freeze_coldown(999);
+        obj_player.reduce_freeze_coldown(200);
     }
     
     pause = true;
