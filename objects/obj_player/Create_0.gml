@@ -166,7 +166,7 @@ enum PlayerState{
     Idle,
     Moving,
     Attack,
-    DashAttack,
+    Dash,
     Freeze,
 }
 current_state = PlayerState.Idle;
