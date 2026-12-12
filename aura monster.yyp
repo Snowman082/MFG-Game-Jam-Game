@@ -48,7 +48,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2026.1.1.34",
+    "IDEVersion":"2024.14.4.222",
   },
   "name":"aura monster",
   "resources":[
@@ -80,6 +80,7 @@
     {"id":{"name":"shd_flash","path":"shaders/shd_flash/shd_flash.yy",},},
     {"id":{"name":"shd_greyscale","path":"shaders/shd_greyscale/shd_greyscale.yy",},},
     {"id":{"name":"shd_outline","path":"shaders/shd_outline/shd_outline.yy",},},
+    {"id":{"name":"forest_ts2","path":"sprites/forest_ts2/forest_ts2.yy",},},
     {"id":{"name":"spr_back_diag_slash","path":"sprites/spr_back_diag_slash/spr_back_diag_slash.yy",},},
     {"id":{"name":"spr_bullet","path":"sprites/spr_bullet/spr_bullet.yy",},},
     {"id":{"name":"spr_dialogue_trigger","path":"sprites/spr_dialogue_trigger/spr_dialogue_trigger.yy",},},
