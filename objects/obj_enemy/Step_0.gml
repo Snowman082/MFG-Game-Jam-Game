@@ -5,6 +5,10 @@ if (global.hitstop > 0 || global.player_freeze || global.game_over){
     exit;
 }
 
+if (global.rank == 11) {
+    get_preset()
+}
+
 depth = -bbox_bottom;
 
 player_direction = point_direction(x, y, obj_player.x, obj_player.y);

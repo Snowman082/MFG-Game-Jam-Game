@@ -67,4 +67,27 @@ time_stop_cooldown_bar = {
     y : bottom_bar.y + bottom_bar.height / 2 - 14 / 2,
 }
 
+rank_text = {
+    x : time_stop_cooldown_bar.x + time_stop_cooldown_bar.empty.width + seperation,
+    y : bottom_bar.y + bottom_bar.height / 2 - string_height("A") / 2,
+    text : 0,
+}
+
+rank_bar = {
+    empty : {
+        width : 64,
+        height : 14,
+        color : #990000
+    },
+    
+    full : {
+        width : 64,
+        height : 14,
+        color :  c_aqua
+    },
+    
+    x : rank_text.x + string_width("A") +  seperation,
+    y : bottom_bar.y + bottom_bar.height / 2 - 14 / 2,
+}
+
 draw_set_font(global.fonts.main_font);

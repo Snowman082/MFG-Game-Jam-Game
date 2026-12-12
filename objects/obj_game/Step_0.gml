@@ -40,3 +40,34 @@ if (global.player_stats.hp <= 0) {
     global.game_over = true;
     if (alarm[1] == -1) alarm[1] = 60;
 }
+
+if (!global.reduce_rank) {
+    alarm[2] = -1;
+} else {
+    if (alarm[2] == -1) alarm[2] = 60;
+        
+    if (global.damage < 0) {
+        if (global.rank > 0) {
+            global.rank--;
+            global.damage = max(1, ceil(a_number * sqr(global.rank))) - 1;
+        } else {
+            
+            global.damage = 0;
+        }
+        
+    }
+}
+
+global.damage_needed = max(1, ceil(a_number * sqr(global.rank)));
+
+if (global.damage >= global.damage_needed) {
+    global.rank++;
+    global.damage = 0;
+    global.damage_needed = max(1, ceil(a_number * sqr(global.rank)));
+    alarm[2] = 60;
+}
+
+if (global.rank > 0) {
+    global.player_stats.freeze_distance = 15 * global.rank;
+    global.player_stats.weapon.damage = 3 * global.rank;
+}

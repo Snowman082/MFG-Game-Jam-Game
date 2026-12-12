@@ -5,8 +5,9 @@ xspd = 0;
 yspd = 0;
 
 invincible = false;
+vulnerable = false;
 flash = false;
-flash_frames = 2;
+flash_frames = 5;
 flash_counter = 0;
 flash_duration = 2;
 
@@ -106,6 +107,7 @@ function take_damage(_damage){
     invincible = true;
     flash = true;
     
+    if (vulnerable) _damage *= 2;
     global.player_stats.hp -= (_damage - (global.player_stats.armor.defense * random(1.2)));
     global.player_stats.hp = clamp(global.player_stats.hp, 0, global.player_stats.max_hp);
     

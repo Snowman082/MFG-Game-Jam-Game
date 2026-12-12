@@ -131,6 +131,8 @@ switch (current_state) {
             xspd = 0;
             yspd = 0;
             move_spd = walk_spd;
+            vulnerable = true;
+            if (alarm[5] == -1) alarm[5] = 60;
             exit;
         }
         
@@ -161,7 +163,6 @@ switch (current_state) {
         }
         
         // Collision // 
-        
         collide();
         
         // Actual Movement //

@@ -17,3 +17,5 @@ function change_pause(_value, _override = false){
     
     global.pause = _value
 }
+
+a_number = 3;

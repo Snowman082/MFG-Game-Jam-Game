@@ -33,4 +33,13 @@ if (!obj_player.can_freeze) {
     draw_set_colour(time_stop_cooldown_bar.full.color);
     draw_text(time_stop_cooldown_bar.x, time_stop_cooldown_bar.y - 3, "READY");
 }
+
+// Rank
+draw_set_colour(c_aqua);
+draw_text(rank_text.x, rank_text.y, rank_text.text);
+
+draw_set_colour(rank_bar.empty.color);
+draw_rectangle(rank_bar.x, rank_bar.y, rank_bar.x + rank_bar.empty.width, rank_bar.y + rank_bar.empty.height, false);
+draw_set_colour(rank_bar.full.color);
+draw_rectangle(rank_bar.x, rank_bar.y, rank_bar.x + rank_bar.full.width, rank_bar.y + rank_bar.full.height, false);
 draw_set_colour(c_white);

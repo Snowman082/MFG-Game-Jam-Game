@@ -18,6 +18,11 @@ function scr_game_setup(){
     global.game_over = false;
     global.player_freeze = false;
     global.in_combat = false;
+    global.rank = 0;
+    
+    global.damage = 0;
+    global.damage_needed = ceil(1.5 * sqr(global.rank));
+    global.reduce_rank = true;
     
     reset_stats();
     
