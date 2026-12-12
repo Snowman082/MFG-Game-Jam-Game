@@ -9,6 +9,7 @@ if (preset != -1){
     bullet_damage =         preset.bullet_damage;
     bullet_pattern =        preset.bullet_pattern;
     bullet_sprite =         preset.bullet_sprite;
+    hp =                    preset.hp
 }
 
 knockback_x = 0;
