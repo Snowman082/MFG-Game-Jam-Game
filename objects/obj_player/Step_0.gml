@@ -38,7 +38,7 @@ switch (current_state) {
             break;
         }
         
-        if (shift && global.in_combat && can_freeze || invincible){
+        if (shift && global.in_combat && can_freeze){
             freeze();
             break;
         }
@@ -128,7 +128,7 @@ switch (current_state) {
         // Check if running
         running = cancel ? true : false;
         
-        if (!shift || global.player_freeze = false || !invincible){
+        if (!shift || global.player_freeze = false || !can_freeze){
             can_freeze = false;
             global.player_freeze = false;
             can_freeze = false;
@@ -156,7 +156,7 @@ switch (current_state) {
         
         sprite_index = sprite[moving, face];
         
-        var _max = !flash ? global.player_stats.freeze_distance : 30;
+        var _max = global.player_stats.freeze_distance;
         var _new_x = x + xspd;
         var _new_y = y + yspd;
         
