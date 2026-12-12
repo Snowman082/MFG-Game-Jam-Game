@@ -100,10 +100,6 @@ switch (current_state) {
         } else if (face == DOWN){
             sprite_index = spr_front_diag_slash;
         }
-        
-        if (combo >= 3) {
-            image_speed = 0.5;
-        }
           
         xspd = approach(xspd, 0.0, acceleration * 4);
         yspd = approach(yspd, 0.0, acceleration * 4);

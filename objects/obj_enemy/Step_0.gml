@@ -6,7 +6,7 @@ if (global.hitstop > 0 || global.player_freeze || global.game_over){
 }
 
 if (global.rank == 11) {
-    get_preset()
+    get_preset(preset_11);
 }
 
 depth = -bbox_bottom;

@@ -84,7 +84,7 @@ function spawn_hitbox(_knockback, _damage, _life, _hitstop){
     _direction = facing //(round(facing / 45) * 45) % 360;
     
     _offset = 15;
-    _voffset = 20;
+    _voffset = 2;
     
     if (_direction >= 45 && _direction <= 135 || _direction >= 225 && _direction < 315){
         _offset = _voffset;
@@ -123,6 +123,19 @@ function freeze(){
     
     freeze_start_x = x;
     freeze_start_y = y;
+    var _bullets = [];
+    
+    for (var _i = 0; _i < instance_number(obj_bullet); _i++){
+        _bullets[_i] = instance_find(obj_bullet, _i);
+    }
+    
+    array_foreach(_bullets, function(_bullet, _index) {
+        if (point_distance(x, y, _bullet.x, _bullet.y) <= 200) {
+            with (_bullet) {
+                instance_destroy();
+            }
+        }
+    })
     
     current_state = PlayerState.Freeze;
 }
