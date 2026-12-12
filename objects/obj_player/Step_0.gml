@@ -38,7 +38,7 @@ switch (current_state) {
             break;
         }
         
-        if (shift && global.in_combat && can_freeze){
+        if (cancel && global.in_combat && can_freeze){
             freeze();
             break;
         }
@@ -46,13 +46,7 @@ switch (current_state) {
     case PlayerState.Moving:
         
         // Movement //
-        
-        // Check if running
-        running = cancel ? true : false;
-        
-        // Setting move_spd
-        move_spd = running ? run_spd : walk_spd;
-        image_speed = running ? 1.4 : 1;
+
         get_movement_direction();
         
         // Checking if not moving
@@ -85,13 +79,13 @@ switch (current_state) {
             break;
         }
         
-        if (shift && global.in_combat && can_freeze){
+        if (cancel && global.in_combat && can_freeze){
             freeze();
             exit;
         }
         break;
     case PlayerState.Attack:
-        
+        invincible = true;
         xspd = approach(xspd, lengthdir_x(move_spd * 1.25, facing), 5);
         yspd = approach(yspd, lengthdir_y(move_spd * 1.25, facing), 5);
         
@@ -128,7 +122,7 @@ switch (current_state) {
         // Check if running
         running = cancel ? true : false;
         
-        if (!shift || global.player_freeze = false || !can_freeze){
+        if (!cancel || global.player_freeze = false || !can_freeze){
             can_freeze = false;
             global.player_freeze = false;
             can_freeze = false;
@@ -141,8 +135,8 @@ switch (current_state) {
         }
         
         // Setting move_spd
-        move_spd = running ? run_spd * 2 : walk_spd * 2;
-        image_speed = running ? 1.4 : 1;
+        move_spd = walk_spd * 2;
+
         get_movement_direction();
         
         moving = (xspd != 0 || yspd != 0);

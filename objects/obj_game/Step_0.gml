@@ -38,5 +38,5 @@ if (!instance_exists(obj_enemy)){
 
 if (global.player_stats.hp <= 0) {
     global.game_over = true;
-    if (alarm[1] ==5     -1)alarm[1] = 60;
+    if (alarm[1] == -1) alarm[1] = 60;
 }

@@ -2,9 +2,9 @@
   "$GMSprite":"v2",
   "%Name":"spr_game_over_text",
   "bboxMode":0,
-  "bbox_bottom":141,
+  "bbox_bottom":144,
   "bbox_left":4,
-  "bbox_right":380,
+  "bbox_right":382,
   "bbox_top":14,
   "collisionKind":1,
   "collisionTolerance":0,
@@ -12,14 +12,14 @@
   "edgeFiltering":false,
   "For3D":false,
   "frames":[
-    {"$GMSpriteFrame":"v1","%Name":"47ffd13b-f956-4012-9945-5c351c663d57","name":"47ffd13b-f956-4012-9945-5c351c663d57","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"6481e6db-e1fb-4a26-b92d-cb603a5c02a8","name":"6481e6db-e1fb-4a26-b92d-cb603a5c02a8","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
   "gridX":0,
   "gridY":0,
   "height":150,
   "HTile":false,
   "layers":[
-    {"$GMImageLayer":"","%Name":"e8b09810-691a-46e0-9bb0-e9c2299362f8","blendMode":0,"displayName":"default","isLocked":false,"name":"e8b09810-691a-46e0-9bb0-e9c2299362f8","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
+    {"$GMImageLayer":"","%Name":"1d8f4db0-1e15-41b8-a8e1-2c20f0a702ff","blendMode":0,"displayName":"default","isLocked":false,"name":"1d8f4db0-1e15-41b8-a8e1-2c20f0a702ff","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
   "name":"spr_game_over_text",
   "nineSlice":{
@@ -88,8 +88,8 @@
     "tracks":[
       {"$GMSpriteFramesTrack":"","builtinName":0,"events":[],"inheritsTrackColour":true,"interpolation":1,"isCreationTrack":false,"keyframes":{"$KeyframeStore<SpriteFrameKeyframe>":"","Keyframes":[
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"47ffd13b-f956-4012-9945-5c351c663d57","path":"sprites/spr_game_over_text/spr_game_over_text.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"774d340c-1d38-45a9-a3a2-f7eb6d73f3a6","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"6481e6db-e1fb-4a26-b92d-cb603a5c02a8","path":"sprites/spr_game_over_text/spr_game_over_text.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"32cfbe21-46bc-494c-acf8-e0ddc18af6ad","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],
     "visibleRange":null,

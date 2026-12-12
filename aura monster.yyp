@@ -66,7 +66,6 @@
     {"id":{"name":"obj_wall","path":"objects/obj_wall/obj_wall.yy",},},
     {"id":{"name":"obj_warp_trigger","path":"objects/obj_warp_trigger/obj_warp_trigger.yy",},},
     {"id":{"name":"obj_warp","path":"objects/obj_warp/obj_warp.yy",},},
-    {"id":{"name":"rm_battle","path":"rooms/rm_battle/rm_battle.yy",},},
     {"id":{"name":"rm_grass_1","path":"rooms/rm_grass_1/rm_grass_1.yy",},},
     {"id":{"name":"rm_grass_2","path":"rooms/rm_grass_2/rm_grass_2.yy",},},
     {"id":{"name":"rm_init","path":"rooms/rm_init/rm_init.yy",},},
@@ -114,7 +113,6 @@
     {"roomId":{"name":"rm_init","path":"rooms/rm_init/rm_init.yy",},},
     {"roomId":{"name":"rm_grass_1","path":"rooms/rm_grass_1/rm_grass_1.yy",},},
     {"roomId":{"name":"rm_grass_2","path":"rooms/rm_grass_2/rm_grass_2.yy",},},
-    {"roomId":{"name":"rm_battle","path":"rooms/rm_battle/rm_battle.yy",},},
   ],
   "templateType":"game",
   "TextureGroups":[

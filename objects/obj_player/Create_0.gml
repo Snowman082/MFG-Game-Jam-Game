@@ -1,5 +1,4 @@
-walk_spd = 2.5;
-run_spd = 3.5;
+walk_spd = 3;
 move_spd = walk_spd;
 acceleration = 0.5;
 xspd = 0;
@@ -109,6 +108,11 @@ function take_damage(_damage){
     
     global.player_stats.hp -= (_damage - (global.player_stats.armor.defense * random(1.2)));
     global.player_stats.hp = clamp(global.player_stats.hp, 0, global.player_stats.max_hp);
+    
+    var _inst = instance_create_depth(x, y - sprite_height / 2, -999, obj_floating_text);
+    _inst.text = _damage;
+    _inst.font = global.fonts.small_font;
+    _inst.color = c_red;
 }
 
 function freeze(){

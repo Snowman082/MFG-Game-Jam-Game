@@ -14,11 +14,6 @@ function scr_game_setup(){
     
     global.collision = [obj_wall, obj_enemy];
     
-    global.fonts = {
-        main_font : font_add_sprite(spr_main_font, 32, true, 2),
-        small_font : font_add_sprite(spr_small_font, 32, true, 2)
-    }
-    
     global.hitstop = 0;
     global.game_over = false;
     global.player_freeze = false;
