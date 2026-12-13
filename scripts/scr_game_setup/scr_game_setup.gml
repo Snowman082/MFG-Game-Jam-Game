@@ -41,5 +41,9 @@ function scr_game_setup(){
     display_set_gui_size(640, 480);
     surface_resize(application_surface, 640, 480);
     
+    if (os_browser != browser_not_a_browser) {
+        surface_resize(application_surface, 1280, 960);
+    }
+    
     window_center();
 }
