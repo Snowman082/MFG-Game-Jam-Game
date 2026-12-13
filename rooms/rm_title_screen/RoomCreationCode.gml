@@ -1,0 +1,1 @@
+obj_music.change_music(sng_title, 0, 2000);

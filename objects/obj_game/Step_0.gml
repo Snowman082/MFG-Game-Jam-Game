@@ -38,13 +38,20 @@ if (!instance_exists(obj_enemy)){
 
 if (global.player_stats.hp <= 0) {
     global.game_over = true;
+    global.restart = true;
     if (alarm[1] == -1) alarm[1] = 60;
 }
 
 if (!global.reduce_rank) {
     alarm[2] = -1;
 } else {
-    if (alarm[2] == -1) alarm[2] = 60;
+    if (alarm[2] == -1){
+        if (global.rank < 5) {
+            alarm[2] = 30;
+        } else {
+            alarm[2] = 5;
+        }
+    } 
         
     if (global.damage < 0) {
         if (global.rank > 0) {
@@ -64,7 +71,7 @@ if (global.damage >= global.damage_needed) {
     global.rank++;
     global.damage = 0;
     global.damage_needed = max(1, ceil(a_number * sqr(global.rank)));
-    alarm[2] = 60;
+    alarm[2] = 30;
 }
 
 if (global.rank > 0) {

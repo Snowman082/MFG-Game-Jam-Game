@@ -1,0 +1,1 @@
+obj_music.change_music(sng_forest, 1000, 2000);

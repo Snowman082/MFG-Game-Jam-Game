@@ -24,6 +24,11 @@ function scr_game_setup(){
     global.damage_needed = ceil(1.5 * sqr(global.rank));
     global.reduce_rank = true;
     
+    global.current_music = -1;
+    global.current_music_asset = -1;
+    global.next_music = -1;
+    global.fade_in_time = 0;
+    
     reset_stats();
     
     

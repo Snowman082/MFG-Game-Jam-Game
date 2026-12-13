@@ -1,4 +1,5 @@
 scr_game_setup();
+global.restart = false;
 
 global.fonts = {
     main_font : font_add_sprite(spr_main_font, 32, true, 2),

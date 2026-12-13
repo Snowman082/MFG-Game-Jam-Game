@@ -11,8 +11,8 @@ function reset_stats(){
     name : "Prota",
     weapon : global.weapons.sword,
     armor : global.armors.literally_your_clothes,
-    max_hp : 20,
-    hp : 20,
+    max_hp : 40,
+    hp : 40,
     freeze_distance : 15,
     life_steal : 1.5,
     }
