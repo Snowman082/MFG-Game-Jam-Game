@@ -81,6 +81,7 @@
     {"id":{"name":"scr_fight_data","path":"scripts/scr_fight_data/scr_fight_data.yy",},},
     {"id":{"name":"scr_game_setup","path":"scripts/scr_game_setup/scr_game_setup.yy",},},
     {"id":{"name":"scr_general_functions","path":"scripts/scr_general_functions/scr_general_functions.yy",},},
+    {"id":{"name":"scr_persist","path":"scripts/scr_persist/scr_persist.yy",},},
     {"id":{"name":"scr_textbox_functions","path":"scripts/scr_textbox_functions/scr_textbox_functions.yy",},},
     {"id":{"name":"shd_color","path":"shaders/shd_color/shd_color.yy",},},
     {"id":{"name":"shd_flash","path":"shaders/shd_flash/shd_flash.yy",},},

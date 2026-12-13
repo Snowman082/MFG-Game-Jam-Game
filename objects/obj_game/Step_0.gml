@@ -1,5 +1,10 @@
 display_set_gui_size(640, 480);
 
+// Fullscreen toggle
+if (keyboard_check_pressed(vk_f4)) {
+    window_set_fullscreen(!window_get_fullscreen());
+}
+
 global.keybinds = {
     right_key :         keyboard_check(vk_right),
     left_key :          keyboard_check(vk_left),

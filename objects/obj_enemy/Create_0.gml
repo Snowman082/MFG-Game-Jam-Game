@@ -54,7 +54,7 @@ function take_damage(_knockback, _damage, _hitstop){
     knockback_x = !dying? lengthdir_x(_knockback, _direction) * _knockback : lengthdir_x(_knockback * 5, _direction);
     knockback_y = !dying? lengthdir_y(_knockback, _direction) * _knockback : lengthdir_y(_knockback * 5, _direction);
     var _inst = instance_create_depth(x, y - sprite_height / 2, -9999, obj_floating_text);
-    _inst.text = _damage;
+    _inst.text = round(_damage * 10) / 10;
     _inst.font = global.fonts.main_font;
     _inst.color = c_white;
     

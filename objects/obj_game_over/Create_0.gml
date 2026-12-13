@@ -5,6 +5,13 @@ game_over_text = {
     y : 32,
 }
 
+total_damage_text = {
+    x : display_get_gui_width() / 2 - string_width($"Total damage: {global.total_damage}") / 2,
+    y : game_over_text.y + sprite_get_height(game_over_text.sprite) + 32,
+    
+    text : $"Total damage: {global.total_damage}"
+}
+
 options = [
     "Retry",
     "Give Up",

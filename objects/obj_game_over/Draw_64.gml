@@ -6,6 +6,7 @@ draw_set_colour(c_white);
 
 if (fade_timer == fade_time) {
     draw_sprite_ext(game_over_text.sprite, 0, game_over_text.x, game_over_text.y, 1, 1, 0, c_white, text_fade_timer / text_fade_time);
+    draw_text(total_damage_text.x, total_damage_text.y, total_damage_text.text);
     for (var _i = 0; _i < array_length(options); _i++) {
         var _color = _i == selected_option ? c_yellow : c_white;
         

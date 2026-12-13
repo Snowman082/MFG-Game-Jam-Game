@@ -1,8 +1,3 @@
-// Fullscreen toggle
-if (keyboard_check_pressed(vk_f4)) {
-    window_set_fullscreen(!window_get_fullscreen());
-}
-
 target = new cam_target(0, 0, obj_player);
 
 // Get camera size

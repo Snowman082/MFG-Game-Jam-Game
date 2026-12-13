@@ -19,6 +19,7 @@ if (_hit != noone && _hit != owner && _hit.dying == false){
         global.player_stats.hp = clamp(global.player_stats.hp, 0, global.player_stats.max_hp);
         _hit.take_damage(knockback, damage, hitstop);
         global.damage += damage;
+        global.total_damage += damage;
     }
     
     
