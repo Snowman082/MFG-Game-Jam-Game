@@ -84,7 +84,7 @@ function spawn_hitbox(_knockback, _damage, _life, _hitstop){
     _direction = facing //(round(facing / 45) * 45) % 360;
     
     _offset = 15;
-    _voffset = 2;
+    _voffset = 15;
     
     if (_direction >= 45 && _direction <= 135 || _direction >= 225 && _direction < 315){
         _offset = _voffset;

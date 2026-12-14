@@ -35,5 +35,5 @@
     "path":"sprites/spr_player_attack/spr_player_attack.yy",
   },
   "spriteMaskId":null,
-  "visible":false,
+  "visible":true,
 }
